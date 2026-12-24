@@ -68,7 +68,7 @@ jobs:
       ORG_KEY: ${{ secrets.ORG_KEY }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
   build-maven-uitest-resident:
-    uses: mosip/kattu/.github/workflows/maven-build.yml@master-java21
+    uses: mosip/kattu/.github/workflows/maven-build.yml@v0.0.1
     with:
       SERVICE_LOCATION: ./ui-test
       BUILD_ARTIFACT: uitest-resident
@@ -77,6 +77,7 @@ jobs:
       OSSRH_SECRET: ${{ secrets.OSSRH_SECRET }}
       OSSRH_TOKEN: ${{ secrets.OSSRH_TOKEN }}
       GPG_SECRET: ${{ secrets.GPG_SECRET }}
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
 
   build-docker-uitest-resident:
@@ -102,7 +103,7 @@ jobs:
   #publish_to_nexus_uitest-resident:
   #  if: "${{ !contains(github.ref, 'master') && github.event_name != 'pull_request' }}"
   #  needs: build-uitest-resident-local
-  #  uses: mosip/kattu/.github/workflows/maven-publish-to-nexus.yml@master
+  #  uses: mosip/kattu/.github/workflows/maven-publish-to-nexus.yml@v0.0.1
   #  with:
   #    SERVICE_LOCATION: ui-test
   #  secrets:
@@ -111,11 +112,12 @@ jobs:
   #    OSSRH_URL: ${{ secrets.OSSRH_SNAPSHOT_URL }}
   #    OSSRH_TOKEN: ${{ secrets.OSSRH_TOKEN }}
   #    GPG_SECRET: ${{ secrets.GPG_SECRET }}
+  #    GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
   #    SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
   sonar_analysis_uitest-resident:
     needs: build-maven-uitest-resident
     if: "${{  github.event_name != 'pull_request' }}"
-    uses: mosip/kattu/.github/workflows/maven-sonar-analysis.yml@master-java21
+    uses: mosip/kattu/.github/workflows/maven-sonar-analysis.yml@v0.0.1
     with:
       SERVICE_LOCATION: ui-test
       SONAR_URL: 'https://sonarcloud.io'
@@ -125,6 +127,4 @@ jobs:
       ORG_KEY: ${{ secrets.ORG_KEY }}
       OSSRH_USER: ${{ secrets.OSSRH_USER }}
       OSSRH_SECRET: ${{ secrets.OSSRH_SECRET }}
-      OSSRH_TOKEN: ${{ secrets.OSSRH_TOKEN }}
-      GPG_SECRET: ${{ secrets.GPG_SECRET }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
